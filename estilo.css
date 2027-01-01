@@ -1,0 +1,95 @@
+/* cores de cada nível: as mesmas dos títulos das capas */
+:root{--cor:#ff8fe4;--escuro:#14041f;--claro:#fff3d6;--perigo:#ff2a1e;--p:3px;color-scheme:dark}
+:root[data-nivel="63"]{--cor:#ffd257;--escuro:#1a0a22}
+:root[data-nivel="303"]{--cor:#ffd9a0;--escuro:#14120e}
+:root[data-nivel="666"]{--cor:#ff4a38;--escuro:#0c0202}
+:root[data-nivel="!"]{--cor:#ff2a1e;--escuro:#0c0202}
+*{box-sizing:border-box;margin:0}
+body{background:var(--escuro);min-height:100svh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.jogando body{overflow:hidden;overscroll-behavior:none}
+#fundo{position:fixed;inset:0;height:100lvh;background:var(--escuro) url(imagens/fundo-em-pe.jpg) center/cover;cursor:pointer}
+.jogando #fundo,.jogando #cena{touch-action:none}
+.jogando #fundo{height:100%}
+#cena{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.viva #cena{opacity:1}
+svg{display:block;height:calc(var(--a)*var(--u));width:calc(var(--l)*var(--u));flex:none;shape-rendering:crispEdges}
+svg .s{fill:#000}svg .b{fill:var(--escuro)}svg .t{fill:currentColor}
+.ler{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;
+  padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1{color:var(--cor);--u:clamp(5px,1.9vw,9px)}
+.baixo{width:100%;max-width:400px;display:flex;flex-direction:column;gap:18px;transition:opacity .25s,transform .25s}
+a,button{pointer-events:auto;color:var(--claro);background:var(--escuro);border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;
+  /* o contorno em quatro sombras deixa o canto em degrau, como a letra de pixels */
+  --c:var(--cor);box-shadow:0 calc(-1*var(--p)) 0 var(--c),0 var(--p) 0 var(--c),calc(-1*var(--p)) 0 0 var(--c),var(--p) 0 0 var(--c)}
+:focus-visible{outline:3px solid var(--claro);outline-offset:5px}
+#jogar{margin-top:auto;background:none;box-shadow:none;color:var(--claro);--u:2px;min-height:44px;padding:0 12px;animation:pisca 1.6s steps(2,jump-none) infinite}
+@keyframes pisca{0%,70%{opacity:1}100%{opacity:.35}}
+.mouse{display:none}@media (hover:hover){.mouse{display:block}.dedo{display:none}}
+/* redes */
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 var(--p)}
+a{--u:3px;min-height:52px;text-decoration:none}
+a:active{background:var(--cor);color:var(--escuro)}
+@media (hover:hover){a:hover{background:var(--cor);color:var(--escuro)}}
+/* painel do elevador: chapa de metal com visor e botões */
+.elevador{pointer-events:auto;--u:2px;background:#45424c;padding:12px;display:grid;gap:12px;box-shadow:inset 0 3px 0 #6d6977,inset 3px 0 0 #5b5764,inset 0 -3px 0 #232128,inset -3px 0 0 #2e2c34,0 0 0 3px #0b0a0e}
+#visor{background:#0b0a0e;color:var(--cor);min-height:34px;display:grid;place-items:center;box-shadow:inset 0 3px 0 #000,0 3px 0 #5b5764}
+.andares{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 9px}
+.elevador button{min-height:44px;background:#1b1a20;color:#d9d4c6;--c:#6d6977}
+.elevador button[data-nivel]{color:#fff8e6;--c:#b9b3a6}
+.elevador button[aria-pressed="true"]{background:var(--cor);color:var(--escuro);--c:var(--claro)}
+.elevador button[aria-disabled]{cursor:not-allowed;color:#8f8a98}
+.elevador button.nao{background:#2a0d0c;color:#c9605a;--c:#8c2a24}
+.elevador .corra{--u:3px;background:var(--perigo);color:#fff;--c:#7a0d08;width:100%}
+.elevador .corra[aria-pressed="true"]{background:var(--perigo);color:#fff}
+@media (hover:hover){.elevador button[data-nivel]:hover{--c:var(--claro)}.elevador .corra:hover{background:#ff5a4a}}
+/* portas do elevador */
+#portas{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#portas i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#0000 0 46%,#0003 46% 47%,#fff1 47% 48%,#0000 48%),repeating-linear-gradient(90deg,#57545f 0 6px,#514e59 6px 9px,#5d5965 9px 16px,#4d4a55 16px 18px);transition:transform .4s cubic-bezier(.5,0,.3,1)}
+#portas i:first-child{left:0;transform:translateX(-101%);box-shadow:inset -6px 0 0 #1b1a20,inset -9px 0 0 #77737f}
+#portas i:last-child{right:0;transform:translateX(101%);box-shadow:inset 6px 0 0 #1b1a20,inset 9px 0 0 #77737f}
+.fechado #portas i{transform:none}
+/* durante o jogo: redes no canto, resto some */
+.jogando header,.jogando #jogar,.jogando .elevador{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.jogando nav{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));grid-template-columns:44px;gap:13px;padding:0}
+.jogando nav a{--u:2px;min-height:44px}
+#jogo{position:fixed;inset:0;pointer-events:none;visibility:hidden}
+.jogando #jogo{visibility:visible}
+#sair{position:absolute;--u:3px;width:44px;height:44px;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+.placar{position:absolute;top:max(18px,env(safe-area-inset-top));left:78px;color:var(--claro);display:grid;gap:4px}
+#tarefa{--u:2px}#conta{--u:3px;color:var(--cor)}
+.correndo .placar{left:0;right:0;justify-items:center;top:calc(max(16px,env(safe-area-inset-top)) + min(100vw - 148px,400px)/2.4 + 12px)}
+.correndo #tarefa{display:none}.correndo #conta{--u:4px;color:var(--claro)}.alerta #conta{color:var(--perigo)}
+#rumo{position:absolute;--u:5px;color:var(--cor);background:none;box-shadow:none;width:56px;height:64px;visibility:hidden;top:45%;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 3px #000)}
+#rumo[data-r="esq"]{visibility:visible;left:8px;transform:scaleX(-1)}#rumo[data-r="dir"]{visibility:visible;right:8px}#rumo[data-r="baixo"]{visibility:visible;top:auto;bottom:36px;left:50%;transform:translateX(-50%) rotate(90deg)}:root:not(.jogando) #rumo,.fim #rumo{visibility:hidden!important}
+#fim{position:absolute;inset:0;display:none;align-content:center;justify-items:center;gap:20px;padding:20px;background:#0009;text-align:center}
+.fim #fim{display:grid;pointer-events:auto}
+#fim h2{--u:clamp(3px,1vw,6px);color:var(--cor)}#fim p{--u:2px;color:var(--claro)}
+#fim div{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:8px}
+#fim button{--u:3px;min-height:52px;padding:0 22px}#fim #de-novo{background:var(--cor);color:var(--escuro)}
+/* CORRA!: a palavra rasgada em três cópias de cor */
+#corra{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;overflow:hidden}
+.corra #corra{display:grid}
+#corra b{grid-area:1/1;--u:min(2.5vw,15px);color:#fff}
+#corra b:nth-child(1){color:#ff2a1e;transform:translate(-10px,4px)}#corra b:nth-child(2){color:#25e6ff;transform:translate(10px,-4px);mix-blend-mode:screen}
+#corra b:nth-child(1) path:not(.t),#corra b:nth-child(2) path:not(.t){display:none}
+@media (prefers-reduced-motion:no-preference){
+  #corra b{animation:rasga .8s steps(1) infinite}#corra b:nth-child(2){animation-name:rasga2;animation-duration:.95s}#corra b:nth-child(3){animation-name:rasga3;animation-duration:1.1s}
+}
+@keyframes rasga{0%{transform:translate(-10px,4px)}25%{transform:translate(-26px,0);clip-path:inset(0 0 55% 0)}45%{transform:translate(14px,8px)}65%{transform:translate(-18px,-6px);clip-path:inset(40% 0 0 0)}85%{transform:translate(-8px,2px)}}
+@keyframes rasga2{0%{transform:translate(10px,-4px)}20%{transform:translate(24px,6px);clip-path:inset(50% 0 10% 0)}50%{transform:translate(-14px,-8px)}70%{transform:translate(20px,0);clip-path:inset(0 0 60% 0)}90%{transform:translate(8px,-2px)}}
+@keyframes rasga3{0%,100%{transform:none}30%{transform:translate(-12px,0) skewX(-14deg);clip-path:inset(18% 0 30% 0)}38%{transform:none}60%{transform:translate(9px,3px) skewX(10deg)}68%{transform:none}}
+.sem3d .elevador,.sem3d #jogar{display:none}.sem3d .baixo{margin-top:auto}.sem3d #fundo{cursor:default}
+/* deitado: personagem à esquerda, painel à direita */
+@media (min-aspect-ratio:1/1){
+  #fundo{background-image:url(imagens/fundo-deitado.jpg)}.jogando #fundo{background-image:none}
+  main{justify-content:center;align-items:stretch;gap:28px;width:min(400px,42vw);padding-inline:0;margin-left:min(58vw,100vw - min(400px,42vw) - 24px)}
+  .baixo{max-width:none;gap:26px}h1{--u:clamp(4px,min(.8vw,1.1vh),8px)}header{margin-left:-3px}
+  #jogar{position:fixed;margin:0;left:30vw;bottom:5vh;transform:translateX(-50%)}
+  a{min-height:60px}
+}
+@media (min-aspect-ratio:1/1) and (min-height:780px){.andares{grid-template-columns:1fr 1fr;gap:12px}.elevador{padding:16px;gap:14px}.elevador button{min-height:46px}#visor{min-height:44px}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){main{gap:12px;padding-block:12px}.baixo{gap:12px}a{min-height:44px;--u:2px}h1{--u:4px}.elevador{padding:8px;gap:9px}#visor{min-height:24px}.andares{gap:8px}#jogar{bottom:0}#fim{gap:12px}}
+@media (max-aspect-ratio:1/1) and (max-height:700px){main{gap:8px;padding-top:16px}a{min-height:46px}.baixo{gap:14px}.elevador{padding:10px;gap:10px}#visor{min-height:28px}}
+@media (min-aspect-ratio:1/1) and (min-width:1600px) and (min-height:950px){main{width:500px}h1{--u:10px}.elevador{--u:3px}.elevador button{min-height:56px}#visor{min-height:54px}#visor{--u:2px}a{--u:4px;min-height:74px}#jogar,.placar #tarefa{--u:3px}}
+@media (prefers-reduced-motion:reduce){#cena,#portas i{transition:none}#jogar{animation:none}}
